@@ -28,14 +28,6 @@ import type { FontDefinition, FontSelectionConfig } from "@/types/fontConfig";
 // 本地开发调试的情况下，修改后需要每次重启开发服务器才能生效
 export const fontsList: FontDefinition[] = [
 	{
-		name: "LXGW WenKai TC",
-		cssVariable: "--font-lxgw-wenkai-tc",
-		provider: "fontsource",
-		weights: ["300", "400", "700"],
-		styles: ["normal"],
-		fallbacks: ["sans-serif"],
-	},
-	{
 		name: "Cabin",
 		cssVariable: "--font-cabin",
 		provider: "fontsource",
@@ -61,13 +53,26 @@ export const fontsList: FontDefinition[] = [
 		styles: ["normal"],
 		subsets: ["latin"],
 		fallbacks: ["sans-serif"],
-	}
+	},
 	// 本地字体使用步骤：
 	// 1. 将 TTF/OTF/WOFF2 字体文件放在 public/assets/fonts/ 目录下
 	// 2. 配置 name、cssVariable、provider: "local"
 	//    options 里 variants - src 填写字体文件路径（相对于项目根目录）
 	//    fallbacks 可选
 	// 3. 在 fontConfig.selected 或区域字段中引用 cssVariable
+	{
+		name: "LXGW WenKai TC",
+		cssVariable: "--font-lxgw-wenkai-tc",
+		provider: "local",
+		options: {
+			variants: [
+				{
+					src: ["./public/assets/fonts/LXGWWenKaiTC-Regular.ttf"],
+				}
+			],
+		},
+		fallbacks: ["sans-serif"],
+	}
 ];
 
 // ─── 字体选择与区域覆盖 ─────────────────────────────────────

@@ -4,7 +4,7 @@ export const analyticsConfig: AnalyticsConfig = {
 	// Google Analytics ID
 	googleAnalyticsId: "",
 	// Microsoft Clarity ID
-	microsoftClarityId: "",
+	microsoftClarityId: "zm1w5o6yyu",
 	// Umami 统计配置
 	umamiAnalytics: {
 		// Umami Website ID

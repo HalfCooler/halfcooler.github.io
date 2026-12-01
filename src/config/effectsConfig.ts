@@ -7,7 +7,7 @@ export const sakuraConfig: SakuraConfig = {
 	enable: false,
 
 	// 樱花数量
-	sakuraNum: 21,
+	sakuraNum: 12,
 
 	// 樱花越界限制次数，-1为无限循环
 	limitTimes: -1,
@@ -23,9 +23,9 @@ export const sakuraConfig: SakuraConfig = {
 	// 樱花不透明度
 	opacity: {
 		// 樱花最小不透明度
-		min: 0.3,
+		min: 0.45,
 		// 樱花最大不透明度
-		max: 0.9,
+		max: 0.95,
 	},
 
 	// 樱花移动速度
@@ -40,9 +40,9 @@ export const sakuraConfig: SakuraConfig = {
 		// 垂直移动
 		vertical: {
 			// 垂直移动速度最小值
-			min: 1.5,
+			min: 1.75,
 			// 垂直移动速度最大值
-			max: 2.2,
+			max: 2.3,
 		},
 		// 旋转速度
 		rotation: 0.03,

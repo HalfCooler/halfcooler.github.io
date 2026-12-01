@@ -1,27 +1,36 @@
 # 关于我 / About Me
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+久违了，旅客。我是大半凉，你也可以称呼我的英文名 HalfCooler。一名普通的 AI 程序员，ESFJ-T，吃尽时代红利。
 
-## 🛠️ 关于本站
+本科（即将）毕业自哈尔滨工业大学。
 
-这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
+> 至于这个名字是怎么起的...啥时候起的...我已忘却。
+>
+> 2024 年 5 月 29 日补：“花开半夏”这个名字是我能想起来跟我的名字关系最近的了。
+>
+> 唯一印在脑海的名字叫做**半凉丶深夏**，初二（七年级）的时候玩 Hypixel 起的。
+>
+> 至于为啥变成大半凉了，大抵是因我在初四（2020 年）在某一间狭窄小屋中入坑[某二次元塔防游戏](https://ak.hypergryph.com/)之后取这个名字好听。
+>
+> 我的网名好像不太多，除了之前玩网易 MC 用 laozhaozhao、buqubaiyin 以及其他十分奇怪且难以启齿的名字之外。
+>
+> 别问了，再问我也不知道了。
 
-**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
+## 技能
 
+总有人问我有什么技能。在 AI 加持下，上手任何事情都不算难事。我深入研究过这些：
 
-**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
+- 。网（.NET / C# 古法后端和 Avalonia）
+- 蟒蛇（搞 AI 的不会抓蛇？）
+- 爪哇（MMMinecraft）
+- 原生 Win32（你可以在 [这里](https://github.com/HalfCooler/Tenhou) 发现纯 CXX 的天凤客户端）
 
-**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
+## 你打什么游戏
 
-**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
+哦对了，打日麻也算一项技能。
 
-**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
+Apex 英雄钻四守门员，导线管天才少年；萤妹真爱粉，第二索拉手法高手，舟批。
 
-::github{repo="CuteLeaf/Firefly"}
+## 彩纸礼炮
 
-::github{repo="saicaca/fuwari"}
-
----
-
-*感谢你的来访！希望在这里能找到对你有用的内容！*
-
+正在华为实习。

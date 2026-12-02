@@ -7,9 +7,9 @@ category:  Post
 pinned:    false
 ---
 
-> 起因: 今天忘带平板了😭，为了记斯托克斯公式的笔记，拿手机硬敲的 *Markdown* 和 *LaTeX* ，顺便把格林公式和高斯公式也写进来了。
+> 起因：今天忘带平板了😭，为了记斯托克斯公式的笔记，拿手机硬敲的 *Markdown* 和 *LaTeX* ，顺便把格林公式和高斯公式也写进来了。
 >
-> 来源: [知乎 - 积分关系定理](https://zhuanlan.zhihu.com/p/408911169?utm_id=0)、[张超](https://homepage.hit.edu.cn/zhangchao?lang=zh)
+> 来源：[知乎 - 积分关系定理](https://zhuanlan.zhihu.com/p/408911169?utm_id=0)、[张超](https://homepage.hit.edu.cn/zhangchao?lang=zh)
 
 ---
 
@@ -23,10 +23,10 @@ $$
 
 其中 $C^{+}$ 是闭区域 $D$ 的正向边界（沿边界走时区域在左手边）。
 
-- **注意**: 做题的时候别忘了一定是<font color='#ED1C24'>闭区域</font>，而且要抠掉奇点（常见如原点）。
+- **注意**：做题的时候别忘了一定是**闭区域**，而且要抠掉奇点（常见如原点）。
 - 二维向量场的（标量）旋度定义为括号内的（即三维旋度的 $z$ 分量）。
-- 格林公式的意义就是: 从**第二型曲线积分**[^*]简化计算成闭曲线围成的二重积分。
-- 二重积分就是这么做: $x$ 型区域、 $y$ 型区域，或者转化成极坐标。
+- 格林公式的意义就是：从**第二型曲线积分**[^*]简化计算成闭曲线围成的二重积分。
+- 二重积分就是这么做：$x$ 型区域、 $y$ 型区域，或者转化成极坐标。
 
 [^*]: 指对坐标的积分，是有方向的积分。
 
@@ -44,7 +44,7 @@ $$
 
 - **散度**定义为括号内的。
 
-如果将<font color='#00A2E8'>严格确定方向</font>的**第二型曲面积分**转化为面积积分（就是为了好算），则
+如果将**严格确定方向的**第二型曲面积分转化为面积积分（就是为了好算），则
 
 $$
 \oiint_{S^{+}}Pdydz + Qdzdx + Rdxdy = \oiint_{S}(P\cos\alpha + Q\cos\beta + R\cos\gamma)dS
@@ -75,13 +75,13 @@ $$
 
 - 高斯公式的意义就是，把格林公式作了维数上的推广，从**第二型曲面积分**简化计算成闭曲面围成的三重积分。
 
-- 别忘了三重积分!
+- 别忘了三重积分！
 
-1. 先一后两法: 投影法 > 小柱体体积求和!
+1. 先一后两法：投影法 > 小柱体体积求和！
     $$
     I = \iiint_{V}f(x，y，z)dxdydz = \iint_{\sigma_{xy}}d\sigma\int_{z_{1}}^{z_{2}}f(x，y，z)dz
     $$
-2. 先两后一法: 截面法 > 小平面面积求和!
+2. 先两后一法：截面法 > 小平面面积求和！
     $$
     I = \iiint_{V}f(x，y，z)dxdydz = \int_{a}^{b}dx\iint_{\sigma_{x}}f(x，y，z)dydz
     $$
@@ -104,6 +104,6 @@ $$
 
 ## 四、三度（梯度、散度、旋度）
 
-1. 梯度 gradient（向量） $\nabla f = \operatorname{grad}f = \left(\frac{\partial f}{\partial x}，\frac{\partial f}{\partial y}，\frac{\partial f}{\partial z}\right)$
-2. 散度（标量） $\operatorname{div}\mathbf{F} = \nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}$ ，其中 $\mathbf{F} = (P，Q，R)$
-3. 旋度（向量） $\operatorname{rot}\mathbf{F} = \nabla \times \mathbf{F} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}，\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}，\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)$ ，就是 Stokes 公式里边的那一大坨偏导数相减。
+1. 梯度 *gradient*（向量） $\nabla f = \operatorname{grad}f = \left(\frac{\partial f}{\partial x}，\frac{\partial f}{\partial y}，\frac{\partial f}{\partial z}\right)$
+2. 散度 *divergence*（标量） $\operatorname{div}\mathbf{F} = \nabla \cdot \mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}$ ，其中 $\mathbf{F} = (P，Q，R)$
+3. 旋度 *curl*（向量） $\operatorname{rot}\mathbf{F} = \nabla \times \mathbf{F} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}，\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}，\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)$ ，就是 Stokes 公式里边的那一大坨偏导数相减。

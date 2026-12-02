@@ -74,9 +74,9 @@ const codeFontFamily = codeFontVar
   set:html={`
   :root {
     --font-code: ${codeFontFamily};
-    ${bannerTitleFontVar ? `--font-banner-title: var(${bannerTitleFontVar}, inherit);` : ""}
-    ${bannerSubtitleFontVar ? `--font-banner-subtitle: var(${bannerSubtitleFontVar}, inherit);` : ""}
-    ${navbarTitleFontVar ? `--font-navbar-title: var(${navbarTitleFontVar}, inherit);` : ""}
+    ${bannerTitleFontVar ? `--font-banner-title: var(${bannerTitleFontVar}, ${bodyFontFamily});` : ""}
+    ${bannerSubtitleFontVar ? `--font-banner-subtitle: var(${bannerSubtitleFontVar}, ${bodyFontFamily});` : ""}
+    ${navbarTitleFontVar ? `--font-navbar-title: var(${navbarTitleFontVar}, ${bodyFontFamily});` : ""}
   }
 
   ${

@@ -13,7 +13,7 @@ const pages = resolvePageToggles({
 	// 友链页面开关
 	friends: true,
 	// 留言板页面开关，需要配置评论系统
-	guestbook: true,
+	guestbook: false,
 
 	// ── 我的 (My) ──────────────────────────────────
 
@@ -51,8 +51,7 @@ export const siteConfig: SiteConfig = {
 	site_url: "https://halfcooler.github.io",
 
 	// 站点描述
-	description:
-		"脱胎于 Firefly 主题的个人博客。",
+	description: "脱胎于 Firefly 主题的个人博客。",
 
 	// 站点关键词
 	keywords: [

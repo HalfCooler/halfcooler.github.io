@@ -19,8 +19,8 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
         <div class="w-4/5 lg:w-3/4 text-center mb-0">
             <div class="flex flex-col">
                 {homeText.title && (
-                    <div class="banner-title font-bold text-white mb-2 lg:mb-4 leading-tight" style={{ '--banner-title-size': homeText.titleSize || "3rem" }}>
-                        {homeText.title}
+                    <div class="banner-title font-bold text-white mb-2 lg:mb-4 leading-tight" style={{ '--banner-title-size': homeText.titleSize || "3rem" }} data-titles="{JSON.stringify(homeText.title)}">
+                        {Array.isArray(homeText.title) ? homeText.title[0] : homeText.title}
                     </div>
                 )}
                 {homeText.subtitle && (
@@ -97,6 +97,29 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
         }
     }
 
+    function setRandomTitle() {
+        const titleElement = document.getElementById('banner-title');
+        if (!titleElement) return;
+
+        const titlesData = titleElement.dataset.titles;
+        if (!titlesData) return;
+
+        try {
+            const titles = JSON.parse(titlesData);
+            if (Array.isArray(titles) && titles.length > 0) {
+                if (!window.fireflyCachedTitle) {
+                    const randomIndex = Math.floor(Math.random() * titles.length);
+                    window.fireflyCachedTitle = titles[randomIndex];
+                }
+                titleElement.textContent = window.fireflyCachedTitle;
+            }
+        } catch (e) {
+            console.error("Failed to parse titles", e);
+        }
+    }
+
     // Run on initial load
     setRandomSubtitle();
+    setRandomTitle();
+
 </script>

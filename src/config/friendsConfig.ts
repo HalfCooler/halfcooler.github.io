@@ -57,6 +57,15 @@ export const friendsConfig: FriendLink[] = [
 		tags: ["Blog"],
 		weight: 0,
 		enabled: true,
+	},
+	{
+		title: "W.D. Gaster（维度之王）",
+		imgurl: "https://avatars.githubusercontent.com/u/182055930?v=4",
+		desc: "W.D. Gaster 703 的个人博客",
+		siteurl: "https://wdgaster703.github.io/",
+		tags: ["Blog"],
+		weight: 0,
+		enabled: true,
 	}
 ];
 

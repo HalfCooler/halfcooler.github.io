@@ -2,7 +2,7 @@
 title:     堆栈
 published: 2024-10-28
 updated:   2024-10-28
-tags:     [数据结构]
+tags:     [数据结构, 笔记]
 category:  Post
 pinned:    false
 ---

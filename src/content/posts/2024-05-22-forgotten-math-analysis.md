@@ -2,7 +2,7 @@
 title:     那些将要被遗忘的数学知识
 published: 2024-05-22
 updated:   2024-05-31
-tags:     [数学]
+tags:     [数学, 笔记]
 category:  Post
 pinned:    false
 ---

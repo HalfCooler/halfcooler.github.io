@@ -2,7 +2,7 @@
 title:     二叉树
 published: 2024-10-29
 updated:   2024-10-29
-tags:     [数据结构]
+tags:     [数据结构, 笔记]
 category:  Post
 pinned:    false
 ---

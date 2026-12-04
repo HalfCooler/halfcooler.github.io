@@ -2,7 +2,7 @@
 title:     三大公式 & 梯散旋度
 published: 2024-05-21
 updated:   2024-05-31
-tags:     [数学]
+tags:     [数学, 笔记]
 category:  Post
 pinned:    false
 ---

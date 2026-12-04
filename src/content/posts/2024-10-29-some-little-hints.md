@@ -1,7 +1,7 @@
 ---
 title:     一些小技巧
 published: 2024-10-29
-updated:   2024-12-11
+updated:   2026-12-03
 tags:     [日记]
 category:  Post
 pinned:    false
@@ -13,15 +13,16 @@ pinned:    false
 2. 删 `HTTPS` 代理 `git config --global --unset https.proxy`
 3. 加 `git` 在 `socks5` 上的代理 `git config --global http.proxy socks5://127.0.0.1:<Port>` 以及 `git config --global https.proxy socks5://127.0.0.1:<Port>`
 
-- 别忘了把代理调成静态端口！
+- 别忘了把代理调成你自己的端口！
 
 ## 如何让你的提交打上 Verified 标签？
 
-1. 不用 GPG，用 SSH Signing Key。
-2. `cat ~/.ssh/id_ed25519.pub` 或其他公钥。如果你没有，就 `ssh-keygen` 按照提示生成一个。注意这个公钥以 `ssh-ed25519` 开头，以你自己的账户名@设备名称即 `user@host` 结尾，中间是公钥内容。`~/` 指用户账户文件夹（Windows）或用户根目录（Linux / Mac）。
-3. 把公钥复制到 GitHub 的账户头像点击，`Settings` -> `SSH and GPG keys` -> `New SSH key`。
-4. 随便起个名字，粘贴公钥，**注意必须选择 Signing Key**，不是 Authentication Key。然后保存。
-5. 在本地 Git 全局配置：
+1. 不用 GPG（还得下 gpg4win），用 SSH Signing Key。
+2. `cat ~/.ssh/id_ed25519.pub` 或其他公钥。如果你没有，就 `ssh-keygen` 按照提示生成一个（通常情况下一路回车就行了）。
+3. 注意这个公钥以 `ssh-ed25519` 开头，以你自己的账户名@设备名称即 `user@host` 结尾，中间是公钥内容。`~/` 指用户账户文件夹（Windows）或用户根目录（Linux / Mac）。
+4. 把公钥复制到 GitHub 的账户头像点击，`Settings` -> `SSH and GPG keys` -> `New SSH key`。
+5. 随便起个名字，粘贴公钥，**注意必须选择 Signing Key**，不是 Authentication Key。然后保存。
+6. 在本地 Git 全局配置：
 
     ```bash
     git config --global user.name "<你的用户名>"
@@ -31,8 +32,8 @@ pinned:    false
     git config --global commit.gpgsign true
     ```
 
-6. 在 Visual Studio Code 中确保 `git.enableCommitSigning` 为 true。
-7. Visual Studio 和 JetBrains IDE 不用配置，它们自动读取系统的 Git 配置。
+7. 在 Visual Studio Code 中确保 `git.enableCommitSigning` 为 true。
+8. Visual Studio 和 JetBrains IDE 不用配置，它们自动读取系统的 Git 配置。
 
 ## 如何批量删除父级文件夹保留子文件?
 

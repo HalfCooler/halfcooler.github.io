@@ -2,7 +2,7 @@
 title:     Windows 异常处理
 published: 2026-12-07
 updated:   2026-12-07
-tags:     [Windows, 笔记]
+tags:     [Windows, 操作系统, 笔记]
 category:  Post
 pinned:    false
 ---

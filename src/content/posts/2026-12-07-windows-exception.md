@@ -29,7 +29,7 @@ Windows 3.0 起引入了保护模式，开始具备硬件段保护，但内核�
 
 当程序触发段越界或空指针访问时，系统既没有调用栈级的自救链条，也无法安全回收资源，只能弹出臭名昭著的 **UAE（Unrecoverable Application Error）** 对话框。即便强行关闭程序，共享内存往往已被污染，系统随时可能彻底崩溃。直到 Windows 3.1 引入 ToolHelp API，才允许调试器全局挂钩 `#GP`、`#PF` 等异常，但全局钩子依旧极其脆弱。
 
-![UAE 对话框](/public/posts/uae.png)
+![UAE 对话框](/posts/uae.png)
 
 > [!Tip] 稳定复现此 Bug
 > 在 86Box 或其他虚拟机上安装 MS-DOS 5.0 和 Windows 3.0（注意版本，3.1 引入了 ToolHelp API，该 Bug 也随之修复）。

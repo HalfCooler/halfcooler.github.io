@@ -52,6 +52,8 @@ Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层
 - **脆弱的共享空间与 Win16Mutex**：所有 32 位程序共享部分系统地址空间（含 GDI / USER 关键结构），崩溃弹窗 *该程序执行了非法操作，即将关闭* 之后仍可能拖垮整个系统；如果线程在持有全局 16 位兼容锁（`Win16Mutex`）时触发异常弹窗，整个桌面会直接失去响应。
 - **可尝试恢复的蓝屏**：Win9x 的蓝屏通常只是某个 VxD 或 VMM 组件出错，有时按任意键还能勉强继续；而 NT 内核的蓝屏（BSoD）则是内核主动停机保护，不可恢复。
 
+![Windows 98 经典的错误弹窗](/posts/win98crash.png)
+
 ### 小结：WinNT 之前的演进
 
 | 操作系统阶段 | 代表系统 | 运行模式与隔离性 | 异常处理机制 | 典型崩溃表现 |
@@ -60,15 +62,15 @@ Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层
 | 16 位 Windows | Windows 3.0 / 3.1 | 16 位保护模式，共享地址空间 | 全局 ToolHelp 钩子，无栈展开 | UAE 对话框 |
 | 混合过渡期 | Windows 9x / Me | 32 位 VMM + 16 位兼容层，部分共享 | VMM 驱动的 Win32 SEH | `该程序执行了非法操作，即将关闭` |
 
-[^1]: 你也许见过 MS-DOS 7.x，但它们不是独立的 DOS 系统，而是 Windows 9x 内置的 DOS 兼容层。
+[^1]: 你也许见过 MS-DOS 7.x，但它们不是独立的系统，而是 Windows 9x 内置的 MS-DOS 方式。
 
 ## New Technology：NT 的诞生与设计哲学
 
 > *Built on NT Technology*
 
-如果你玩过 Windows 2000，一定在启动画面或“关于 Windows”里见过这句话。
+如果你玩过 Windows 2000，一定在启动画面或“关于 Windows”里见过这句话（基于 NT 技术构建）。
 
-1993 年，曾主导 DEC VAX/VMS 设计的 Dave Cutler 带领团队从零重写内核，发布了 **Windows NT 3.1**。微软痛下决心推翻重来的核心原因有三点：
+1993 年，曾主导 DEC VAX / VMS 设计的 Dave Cutler 带领团队从零重写内核，发布了 **Windows NT 3.1**。微软痛下决心推翻重来的核心原因有三点：
 
 1. **彻底摆脱 DOS 与 x86 绑定**：早期 Windows 与 MS-DOS 深度耦合且强依赖 x86 实模式 / 分段模型，无法满足企业级服务器对稳定性、安全隔离和多处理器（SMP）的需求。NT 从第一天起就瞄准**可移植性**（早期同时支持 x86、MIPS、Alpha、PowerPC，如今延伸到 x64 与 ARM64）。
 2. **多子系统架构**：NT 内核（Executive + Kernel）本身不绑定单一 API，而是在其上并行承载 Win32、POSIX、OS/2 等多个环境子系统。

@@ -7,7 +7,7 @@ category:  Post
 pinned:    false
 ---
 
-如果你是报考了哈工深计算机科学与技术学院研究生（硕博），且需要准备复试上机考试的话，看看 [HitszCsReexam](https://halfcooler.github.io/HitszCsReexam/)。
+如果你是报考了哈工深计算机科学与技术学院研究生（硕博），且需要准备复试上机考试的话，看看 [HitszCsReexam](https://halfcooler.github.io/HitszCsReexam/)。如果无法登录，请发邮件给我。
 
 ## 写在最前
 

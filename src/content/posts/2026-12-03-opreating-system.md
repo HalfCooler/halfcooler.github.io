@@ -1213,3 +1213,5 @@ $$
 
 1. 缩小了单条目录项的体积，一个磁盘块能装下更多目录项，大幅减少路径解析（如 `/my/data/a`）时的磁盘 I/O 次数；
 2. 多个不同的文件名可以指向同一个 `inode` 号，自然实现了硬链接（Hard Link）。
+
+另请参阅：[操作系统 - HITsz Open Auto](https://hoa.moe/docs/2023/0103/junior-spring/COMP3001)

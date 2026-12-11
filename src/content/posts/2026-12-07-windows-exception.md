@@ -13,11 +13,11 @@ pinned:    false
 
 ## 在 Windows NT 诞生之前
 
-在 NT 成为绝对主流之前，Windows 的家谱是 **MS-DOS → 16 位 Windows（1.x–3.x）→ Windows 9x / Me**。这一路走来，异常处理机制本质上是在“无保护”和“强兼容”的夹缝中打补丁。
+在 NT 成为绝对主流之前，Microsoft 是从 MS-DOS、16 位 Windows（1.x–3.x）到 Windows 9x / Me 发展来的。这一路走来，异常处理机制本质上是在~~裸奔~~（无保护）和~~强兼~~（向下兼容）的夹缝中打补丁。
 
 ### MS-DOS：Abort, Retry, Fail?
 
-MS-DOS 运行在无内存保护、无特权级隔离的 x86 16 位实模式（Real Mode）下，所有程序和内核共享同一块 1 MiB 地址空间，异常处理完全依赖 BIOS 和 DOS 的中断向量表（IVT）：
+MS-DOS 运行在无内存保护、无特权级隔离的 x86 16 位实模式（Real Mode）下，所有程序和内核共享同一块 1 MiB 地址空间且能直接修改，异常处理完全依赖 BIOS 和 DOS 的中断向量表（IVT）：
 
 - **硬件与系统错误**：软盘未插入、磁盘坏道等会触发 `INT 24h`（Critical Error Handler），弹出经典的 `Abort, Retry, Fail?`。
 - **程序终止**：`Ctrl+C` / `Ctrl+Break` 触发 `INT 22h` / `INT 23h`，直接粗暴地把控制权交回 `COMMAND.COM`，不清理内存，也不保证关闭文件句柄。
@@ -27,32 +27,29 @@ MS-DOS 运行在无内存保护、无特权级隔离的 x86 16 位实模式（Re
 
 Windows 3.0 起引入了保护模式，开始具备硬件段保护，但内核依旧架在 DOS 之上，且采用**协作式多任务**——应用必须主动调用 `GetMessage()` 让出 CPU，一旦在异常路径中卡死，整个桌面随之冻结。
 
-当程序触发段越界或空指针访问时，系统既没有调用栈级的自救链条，也无法安全回收资源，只能弹出臭名昭著的 **UAE（Unrecoverable Application Error）** 对话框。即便强行关闭程序，共享内存往往已被污染，系统随时可能彻底崩溃。直到 Windows 3.1 引入 ToolHelp API，才允许调试器全局挂钩 `#GP`、`#PF` 等异常，但全局钩子依旧极其脆弱。
+当程序触发段越界或空指针访问时，系统既没有调用栈级的自救链条，也无法安全回收资源，只能弹出 UAE（Unrecoverable Application Error）对话框。即便强行关闭程序，共享内存往往已被污染，系统随时可能彻底崩溃。直到 Windows 3.1 引入 ToolHelp API，才允许调试器全局挂钩 `#GP`、`#PF` 等异常，但全局钩子依旧极其脆弱。
 
 ![UAE 对话框](/posts/uae.png)
 
 > [!Tip] 稳定复现此 Bug
-> 在 86Box 或其他虚拟机上安装 MS-DOS 5.0 和 Windows 3.0（注意版本，3.1 引入了 ToolHelp API，该 Bug 也随之修复）。
+> 在 86Box 或其他虚拟机上安装 MS-DOS 5.0 和 Windows 3.0（注意版本，3.1 引入了 ToolHelp API，该 Bug 也随之修复）。在 MS-DOS 命令行下，用保护模式或 386 增强模式打开 Windows：`win /S` 或 `win /3`。
 >
-> 在 MS-DOS 命令行下，用保护模式或 386 增强模式打开 Windows：`win /S` 或 `win /3`。
+> 启动后，打开 File Explorer，然后在下面的窗口中打开一个文件夹；在打开的文件夹窗口中，点击左上角的 `-` 菜单按钮，按住不要松手；向上移动鼠标至完全离开菜单按钮，然后向下移动，注意要让轨迹自上而下穿过这个按钮；向下移动到 Next 选项，松手。
 >
-> 启动后，打开 File Explorer，然后在下面的窗口中打开一个文件夹。
->
-> 在打开的文件夹窗口中，点击左上角的 `-` 菜单按钮，按住不要松手。
->
-> 向上移动鼠标至完全离开菜单按钮，然后向下移动，注意要让轨迹自上而下穿过这个按钮。
->
-> 向下移动到 Next 选项，松手。微软文档 KB71491 记录了这个完整的复现过程。
+> 微软文档 KB71491 记录了这个完整的复现过程。
 
 ### Windows 9x：混合架构下的过渡
 
-Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层保留 16 位 DOS 兼容层，核心则新增了 32 位保护模式的虚拟机管理器（VMM）与 VxD 驱动。
+Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层（因为当年太多 16 位程序而实在没招了才）保留 16 位 DOS 兼容层，核心则新增了 32 位保护模式的虚拟机管理器（VMM）与 VxD 驱动。
 
-- **表面一致的 SEH，没有 `NTSTATUS`**：Win9x 在 Win32 API 层面支持 `__try` / `__except`，并沿用了 `EXCEPTION_ACCESS_VIOLATION`（`0xC0000005`）等常量以保证二进制兼容，但底层并非 NT 内核，没有 `ntoskrnl.exe`，也没有真正的 `NTSTATUS` 体系。
+- **表面一致的 SEH，没有 `NTSTATUS`**：Win9x 在 Win32 API 层面支持 `__try` / `__except`，并沿用了 `EXCEPTION_ACCESS_VIOLATION`（`0xC0000005`）等常量以保证二进制兼容，但底层并非 NT 内核，没有 `ntoskrnl.exe`，更没有真正的 `NTSTATUS` 体系。
 - **脆弱的共享空间与 Win16Mutex**：所有 32 位程序共享部分系统地址空间（含 GDI / USER 关键结构），崩溃弹窗 *该程序执行了非法操作，即将关闭* 之后仍可能拖垮整个系统；如果线程在持有全局 16 位兼容锁（`Win16Mutex`）时触发异常弹窗，整个桌面会直接失去响应。
 - **可尝试恢复的蓝屏**：Win9x 的蓝屏通常只是某个 VxD 或 VMM 组件出错，有时按任意键还能勉强继续；而 NT 内核的蓝屏（BSoD）则是内核主动停机保护，不可恢复。
 
-![Windows 98 经典的错误弹窗](/posts/win98crash.png)
+![该程序执行了非法操作，即将关闭](/posts/win98crash.png)
+
+> [!Note] SEH 语法
+> 结构化异常处理 `__try` / `__except` 或 `__try` / `__finally` 在使用上和现代语言 `try` / `catch` 类似，但 `try-finally-statement` 没有 `catch`。使用 SEH，可以确保意外终止的程序中可以正确释放资源。
 
 ### 小结：WinNT 之前的演进
 
@@ -60,7 +57,7 @@ Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层
 | :-: | :-: | :-: | :-: | :-: |
 | DOS 时代 | MS-DOS 1.0–6.22[^1] | 16 位实模式，**无**隔离 | BIOS / DOS 中断向量表 | `Abort, Retry, Fail?` |
 | 16 位 Windows | Windows 3.0 / 3.1 | 16 位保护模式，共享地址空间 | 全局 ToolHelp 钩子，无栈展开 | UAE 对话框 |
-| 混合过渡期 | Windows 9x / Me | 32 位 VMM + 16 位兼容层，部分共享 | VMM 驱动的 Win32 SEH | `该程序执行了非法操作，即将关闭` |
+| 混合过渡期 | Windows 9x / Me | 32 位 VMM + 16 位兼容层，部分共享 | VMM 驱动的 Win32 SEH | Crash 对话框 |
 
 [^1]: 你也许见过 MS-DOS 7.x，但它们不是独立的系统，而是 Windows 9x 内置的 MS-DOS 方式。
 
@@ -82,7 +79,7 @@ Windows 9x（95 / 98 / Me）是一个 *极具过渡色彩* 的混合体：底层
 
 - **异步信号的重入陷阱（Async-Signal-Safety）**：POSIX 信号可以在**任意指令边界**打断线程并跳转到用户态 Handler。此时程序可能正持有堆锁或处于库函数中间状态，因此在信号处理函数里调用 `malloc`、`printf` 等非异步信号安全函数极易导致死锁或内存损坏。
 - **同步异常与异步事件彻底解耦**：
-  - 对于 **同步执行期错误**（如空指针解引用、除零、非法指令），它们严格隶属于当前线程的当前指令，Windows 将其交由线程调用栈上的 **SEH（结构化异常处理）** 与进程级的 **VEH（向量化异常处理）** 同步分发，天然支持栈展开（Stack Unwinding）与资源清理（`__finally`）。
+  - 对于 **同步执行期错误**（如空指针解引用、除零、非法指令），它们严格隶属于当前线程的当前指令，Windows 将其交由线程调用栈上的 SEH 与进程级的 **VEH（向量化异常处理）** 同步分发，天然支持栈展开（Stack Unwinding）与资源清理（`__finally`）。
   - 对于 **异步外部事件**（如 I/O 完成、控制台 `Ctrl+C`、窗口关闭、进程终止），NT 基于**对象与句柄模型**分别提供了更可控的机制：Event / Semaphore、APC（异步过程调用）、IOCP（I/O 完成端口）、窗口消息队列以及专用控制回调，避免粗暴打断任意执行流。
 
 > [!Note] 那 Windows 上的 `signal()` 是怎么回事？
